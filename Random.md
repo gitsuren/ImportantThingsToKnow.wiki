@@ -16,3 +16,6 @@ else{
 
 @Autowired
 private HelperService helperService;
+
+
+http://stackoverflow.com/questions/20509432/checking-for-both-true-or-both-false
