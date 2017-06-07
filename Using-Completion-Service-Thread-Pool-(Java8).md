@@ -61,7 +61,7 @@ private static final CompletionService<Object> completionServiceThreadPool = cre
         }
 
         // create the thread pool
-		Executor executor = Executors.newFixedThreadPool(threadPoolSize);
+		ExecutorService executor = Executors.newFixedThreadPool(threadPoolSize);
 		CompletionService<Object> executorCompletionService = new ExecutorCompletionService<Object>(executor);
 		if (executorCompletionService instanceof ThreadPoolExecutor) {
 		    ((ThreadPoolExecutor) executorCompletionService).prestartAllCoreThreads();
