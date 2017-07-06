@@ -1,1 +1,323 @@
-test
+import { Injectable } from '@angular/core';
+import { Http } from '@angular/http';
+import 'rxjs/add/operator/map'
+
+@Injectable()
+export class MyDataServiceService {
+
+  constructor(private http: Http) { }
+
+  getTodos = function(){
+    return this.http.get('https://jsonplaceholder.typicode.com/todos')
+    .map(
+      (response) => response.json());
+  }
+}
+
+
+<!--The whole content below can be removed with the new code.-->
+<div style="text-align:center">
+  <h1>
+    Welcome to {{title}}!!
+  </h1>
+  <!--<img width="300" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxOS4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCAyNTAgMjUwIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAyNTAgMjUwOyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPg0KCS5zdDB7ZmlsbDojREQwMDMxO30NCgkuc3Qxe2ZpbGw6I0MzMDAyRjt9DQoJLnN0MntmaWxsOiNGRkZGRkY7fQ0KPC9zdHlsZT4NCjxnPg0KCTxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMTI1LDMwIDEyNSwzMCAxMjUsMzAgMzEuOSw2My4yIDQ2LjEsMTg2LjMgMTI1LDIzMCAxMjUsMjMwIDEyNSwyMzAgMjAzLjksMTg2LjMgMjE4LjEsNjMuMiAJIi8+DQoJPHBvbHlnb24gY2xhc3M9InN0MSIgcG9pbnRzPSIxMjUsMzAgMTI1LDUyLjIgMTI1LDUyLjEgMTI1LDE1My40IDEyNSwxNTMuNCAxMjUsMjMwIDEyNSwyMzAgMjAzLjksMTg2LjMgMjE4LjEsNjMuMiAxMjUsMzAgCSIvPg0KCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUsNTIuMUw2Ni44LDE4Mi42aDBoMjEuN2gwbDExLjctMjkuMmg0OS40bDExLjcsMjkuMmgwaDIxLjdoMEwxMjUsNTIuMUwxMjUsNTIuMUwxMjUsNTIuMUwxMjUsNTIuMQ0KCQlMMTI1LDUyLjF6IE0xNDIsMTM1LjRIMTA4bDE3LTQwLjlMMTQyLDEzNS40eiIvPg0KPC9nPg0KPC9zdmc+DQo=" />-->
+</div>
+
+<a routerLink="/member">Member</a>
+<a routerLink="/product">product</a>
+
+<br>
+
+<router-outlet></router-outlet>
+<!--<app-product></app-product>
+<app-member></app-member>-->
+
+<!-- using *ngFor, *ngIf-->
+<h1> -- -- using *ngFor, *ngIf-- -- </h1>
+<p *ngIf="isTrue else elseTemplate">Show My Name for TRUE condition : {{obj.name}}</p>
+<p *ngIf="!isTrue else dontShowTemplate">Show My Name : {{obj.name}}</p>
+<ng-template #dontShowTemplate>This is the template that satisfies the else condition- do not show my name</ng-template>
+
+<br>
+<!-- support multiple template for if and else block -->
+<h1> -- support multiple template for if and else block -- </h1>
+<p *ngIf="isTrue; then ifTemplate else elseTemplate">bla bla</p><br>
+<p *ngIf="!isTrue; then ifTemplate else elseTemplate">bla bla</p>
+<ng-template #ifTemplate>This is the template that satisfies the IF condition</ng-template>
+
+<ng-template #elseTemplate>This is the template that satisfies the ELSE condition</ng-template>
+
+
+<ul>
+  <li *ngFor = "let i of arr">{{i}}</li>
+</ul>
+
+<!-- simple component which demo item list and event binding -->
+<h1> -- simple component which demo item list and event binding -- </h1>
+<div class = "main">
+  <h1> Item's List </h1>
+  <div class="addItem">
+    <input placeholder="Add Item" class="addText" [(ngModel)]="newItem">
+    <button class="addItem" (click)="pushItem()">Add</button>
+  </div>
+  <ul>
+    <li *ngFor = "let i of items; let indx = index">      
+      {{i | uppercase}}<span (click)="removeItem(indx)">x</span>
+    </li>
+  </ul>
+
+</div>
+
+<br>
+
+<!-- PIPE demo -->
+<h1> -- PIPE demo -- </h1>
+<h2>{{obj.name | uppercase }}</h2>
+<h2>{{obj.name | lowercase }}</h2>
+
+<h2>{{today}}</h2>
+<h2>{{today | date}}</h2>
+<h2>{{today | date: 'shortDate'}}</h2>
+<h2>{{today | date: 'fullDate'}}</h2>
+<h2>{{today | date: 'fullDate' | uppercase}}</h2>
+
+
+<!-- Form Validation - template driven form or component model driven forms -->
+<h1> -- Form Validation - template driven form -- </h1>
+<form class="container"
+    #userForm = "ngForm"
+  (ngSubmit) = "onSubmit(userForm.value)">
+  <input type="text" name="firstname" placeholder="firstname" ngModel>
+  <br>
+   <input type="text" name="lastname" placeholder="lastname" ngModel>
+   <br>
+   <select name="languages" ngModel>
+     <option *ngFor="let i of languageList" value="{{i}}">{{i}}</option>
+   </select>
+   <br><br>
+   <input type="submit" value="submit">
+</form>
+
+<h1> -- Form Validation - component model driven forms -- </h1>
+<form class="container"
+    [formGroup]="form"
+  (ngSubmit) = "onSubmit(form.value)">
+  <input type="text" name="firstname" placeholder="firstname" formControlName="firstname">
+  <br>
+   <input type="text" name="lastname" placeholder="lastname" formControlName="lastname">
+   <br>
+   <select name="languages" formControlName="languages">
+     <option *ngFor="let i of todos" value="{{i.title}}">{{i.title}}</option>
+   </select>
+   <br><br>
+   <input type="submit" value="submit" [disabled]="!form.valid">
+</form>
+
+
+<h1> -- Base Converter Demo using Model driven Form -- </h1>
+
+<form class="container"
+    [formGroup]="baseConverterForm">
+  <h2>Base Converter </h2>
+  <input type="text" name="decimal" placeholder="decimal" formControlName="decimal" (ngModelChange) = "decimalChanged(oldValue, newValue = $event)">
+  <br>
+   <input type="text" name="binary" placeholder="binary" formControlName="binary" (ngModelChange) = "binaryChanged(oldValue, newValue = $event)">
+    <br>
+   <input type="text" name="hexa" placeholder="hexa" formControlName="hexa" (ngModelChange) = "hexaChanged(oldValue, newValue = $event)">
+   <br>
+</form>
+
+
+<h1>-------MISC----------</h1>
+<h2>Here are some links to help you start: </h2>
+<ul>
+  <li>
+    <h2><a target="_blank" href="https://angular.io/tutorial">Tour of Heroes</a></h2>
+  </li>
+  <li>
+    <h2><a target="_blank" href="https://github.com/angular/angular-cli/wiki">CLI Documentation</a></h2>
+  </li>
+  <li>
+    <h2><a target="_blank" href="http://angularjs.blogspot.ca/">Angular blog</a></h2>
+  </li>
+</ul>
+
+
+
+import { Component } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+
+import { MyDataServiceService } from './my-data-service.service';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+
+constructor(private myDataService:MyDataServiceService){
+
+}
+
+  title: string = 'app written in Angular';
+  obj = {
+    id: 1,
+    name: "Suru"
+  };
+
+  arr = ["abc", "def" , "ghi"];
+
+  isTrue = true;
+
+  today = new Date(2017, 6, 30);
+
+  form;
+  baseConverterForm;
+
+  hasBinaryChanged = 0;
+  hasHexaChanged = 0;
+
+  languageList: string[];
+
+  todos: Todo[];
+
+//Validators => from Angular core
+//if you want custom validators, need to create one
+  ngOnInit(){
+      this.form = new FormGroup({
+      firstname : new FormControl("", Validators.compose([
+        Validators.required,
+        Validators.minLength(5),
+        Validators.pattern('[\\w\\-\\s\\/]+')
+      ])),
+      lastname : new FormControl("", this.textValidator),
+      languages : new FormControl("")
+    });
+
+    this.baseConverterForm = new FormGroup({
+      decimal : new FormControl(""),
+      binary : new FormControl(""),
+      hexa : new FormControl("")
+    });
+    this.languageList = ['Java', 'C#', '.Net'];
+    this.myDataService.getTodos().subscribe(todos => this.todos=todos);
+
+    console.log("TODOS..." + this.todos);
+  }
+
+//Custom validators...
+  textValidator(control){
+    if(control.value.length < 2){
+      return {'lastname' : true};
+    }
+  }
+
+  //this is for the item lists component
+  items = ["AngularJS" , "ReactJS", "Backbone"];
+
+  newItem = "";
+
+  pushItem = function(){
+    if(this.newItem != ""){
+      this.items.push(this.newItem);
+      this.newItem = "";
+    }
+  }
+
+  removeItem = function(index){
+    this.items.splice(index, 1);
+  }
+//Template drive form
+  onSubmit = function(userdata){
+    console.log(userdata);
+  }
+
+//Base Converted demo -- 
+  decimalChanged = function (oldValue, newValue){
+    //console.log(newValue);
+    if(newValue != ""){
+      this.baseConverterForm.patchValue({binary:parseInt(newValue, 10).toString(2)});
+      this.baseConverterForm.patchValue({hexa:parseInt(newValue, 10).toString(16)});
+    }
+    else{
+      this.baseConverterForm.patchValue({binary:""});
+      this.baseConverterForm.patchValue({hexa:""});
+    }
+  }
+
+  binaryChanged = function( oldValue, newValue){
+    this.hasBinaryChanged += 1;
+    if(this.hasBinaryChanged == 1){
+      if(newValue != 1){
+        this.baseConverterForm.patchValue({decimal:parseInt(newValue, 2).toString(10)});
+      }
+      else{
+        this.baseConverterForm.patchValue({decimal:""});
+      }
+      this.hasBinaryChanged = 0;
+    }
+  }
+
+  hexaChanged = function( oldValue, newValue){
+    this.hasHexaChanged += 1;
+    if(this.hasHexaChanged == 1){
+      if(newValue != ""){
+        this.baseConverterForm.patchValue({decimal:parseInt(newValue, 16).toString(10)});
+      }
+      else{
+        this.baseConverterForm.patchValue({decimal:""});
+      }
+      this.hasHexaChanged = 0;
+    }
+  }
+}
+
+
+interface Todo{
+  userId: number,
+  id: number,
+  title: string,
+  completed: boolean
+}
+
+
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+import { HttpModule } from '@angular/http';
+import { RouterModule } from '@angular/router';
+
+import { AppComponent } from './app.component';
+import { ProductComponent } from './product/product.component';
+import { MemberComponent } from './member/member.component';
+
+import { MyDataServiceService } from './my-data-service.service';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    ProductComponent,
+    MemberComponent
+  ],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    ReactiveFormsModule,  
+    HttpModule,
+    RouterModule.forRoot([
+    {
+      path: 'member',
+      component: MemberComponent
+    },
+    {
+      path: 'product',
+      component: ProductComponent
+    }
+    ])
+  ],
+  providers: [MyDataServiceService],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
